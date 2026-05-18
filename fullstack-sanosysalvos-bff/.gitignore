@@ -1,0 +1,13 @@
+# Bloquear absolutamente todas las carpetas de compilación de Java
+**/target/
+**/*.class
+
+# Bloquear absolutamente todas las dependencias de Node.js
+**/node_modules/
+**/package-lock.json
+
+# Bloquear configuraciones locales del entorno
+.vscode/
+.idea/
+*.iml
+.DS_Store

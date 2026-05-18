@@ -1,0 +1,9 @@
+com\sanosysalvos\core\models\Mascota.class
+com\sanosysalvos\core\controllers\ReporteController.class
+com\sanosysalvos\core\repositories\ReporteRepository.class
+com\sanosysalvos\core\repositories\OracleReporteRepositoryImpl.class
+com\sanosysalvos\core\config\DatabaseConnectionManager.class
+com\sanosysalvos\core\models\Reporte$ReporteBuilder.class
+com\sanosysalvos\core\models\Mascota$MascotaBuilder.class
+com\sanosysalvos\core\models\Reporte.class
+com\sanosysalvos\core\services\ReporteService.class
