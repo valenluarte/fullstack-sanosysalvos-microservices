@@ -7,16 +7,22 @@ import java.util.Optional;
 
 public class UsuarioService {
 
-    // Instanciamos la implementación del repositorio
-    private final UsuarioRepository usuarioRepository = new OracleUsuarioRepositoryImpl();
+    private final UsuarioRepository usuarioRepository;
+
+    // Constructor por defecto para que producción use Oracle Cloud directamente
+    public UsuarioService() {
+        this.usuarioRepository = new OracleUsuarioRepositoryImpl();
+    }
+
+    // Constructor sobrecargado que usará Mockito para inyectar el repositorio falso
+    public UsuarioService(UsuarioRepository usuarioRepository) {
+        this.usuarioRepository = usuarioRepository;
+    }
 
     public String registrarNuevoUsuario(Usuario usuario) {
-        // Validación básica de negocio: Verificar campos requeridos
         if (usuario.getEmail() == null || usuario.getPassword() == null) {
             return "ERROR: Email y password son obligatorios.";
         }
-        
-        // Ejecutar el registro a través de la persistencia aislada
         usuarioRepository.registrar(usuario);
         return "SUCCESS: Usuario registrado exitosamente bajo el rol de " + usuario.getTipoUsuario();
     }

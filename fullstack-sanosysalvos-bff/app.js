@@ -1,7 +1,14 @@
 import express from 'express';
 import axios from 'axios';
+import cors from 'cors'; // <-- 1. Importación agregada
 
 const app = express();
+
+// <-- 2. Configuración de CORS agregada para permitir el puerto de React (5173)
+app.use(cors({
+    origin: 'http://localhost:5173'
+}));
+
 app.use(express.json());
 
 // Puertos configurados conceptualmente para tus microservicios de Java
@@ -46,18 +53,18 @@ app.get('/api/bff/reporte-detallado/:id', async (req, res) => {
 
         // 3. AGREGACIÓN (Orquestación): Combinamos los payloads de ambos servicios en uno solo
         const respuestaUnificada = {
-            reporteId: datosMascotaGeo.id,
+            id: Number(datosMascotaGeo.id), // Se mapea para coincidir con la desestructuración de tu ReportCard.jsx (data.id)
             estado: "ACTIVO",
             mascota: {
                 nombre: datosMascotaGeo.nombreMascota,
-                raza: datosMascotaGeo.raza
+                especie: datosMascotaGeo.raza // Se mapea como 'especie' para coincidir con tu ReportCard.jsx (data.mascota.especie)
             },
-            geolocalizacion: {
+            ubicacion: { // Se cambia de 'geolocalizacion' a 'ubicacion' para mapear directo a tu ReportCard.jsx (data.ubicacion.direccion)
                 lat: datosMascotaGeo.latitud,
                 lng: datosMascotaGeo.longitud,
                 direccion: datosMascotaGeo.direccionAproximada
             },
-            contacto: {
+            dueno: { // Se cambia de 'contacto' a 'dueno' para mapear directo a tu ReportCard.jsx (data.dueno.nombre)
                 nombre: datosContactoDueno.nombreContacto,
                 telefono: datosContactoDueno.telefono,
                 email: datosContactoDueno.email
@@ -71,7 +78,7 @@ app.get('/api/bff/reporte-detallado/:id', async (req, res) => {
         console.error(`[BFF] Error en la orquestación: ${error.message}`);
         return res.status(500).json({ 
             error: "Error interno en el BFF al unificar los microservicios.",
-            detalles: error.message 
+            details: error.message 
         });
     }
 });
